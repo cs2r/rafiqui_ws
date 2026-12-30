@@ -1,0 +1,4 @@
+# ROS packages (rclpy, dynamixel_sdk, control_msgs, ...) come from apt/rosdep, see package.xml.
+# Also needed from apt: libhidapi-hidraw0
+xarm~=0.0.4
+hidapi

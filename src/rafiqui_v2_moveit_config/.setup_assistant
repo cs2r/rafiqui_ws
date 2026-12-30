@@ -1,0 +1,19 @@
+moveit_setup_assistant_config:
+  urdf:
+    package: rafiqui_v2
+    relative_path: urdf/rafiqui_v2.urdf
+  srdf:
+    relative_path: config/rafiqui_v2.srdf
+  package_settings:
+    author_name: amine
+    author_email: amine@todo.todo
+    generated_timestamp: 1793089203
+  control_xacro:
+    command:
+      - position
+    state:
+      - position
+      - velocity
+  modified_urdf:
+    xacros:
+      - control_xacro

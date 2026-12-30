@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<!-- The Rafiqui robot for ros2_control. Its "hardware" is driver_node:
+     the controllers read /joint_states and write /joint_commands. -->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="rafiqui_v2">
+
+    <xacro:include filename="$(find rafiqui_v2)/urdf/rafiqui_v2.urdf" />
+
+    <xacro:macro name="position_joint" params="name">
+        <joint name="${name}">
+            <command_interface name="position"/>
+            <state_interface name="position"/>
+        </joint>
+    </xacro:macro>
+
+    <ros2_control name="rafiqui_hardware" type="system">
+        <hardware>
+            <plugin>joint_state_topic_hardware_interface/JointStateTopicSystem</plugin>
+            <param name="joint_states_topic">/joint_states</param>
+            <param name="joint_commands_topic">/joint_commands</param>
+        </hardware>
+
+        <xacro:position_joint name="Chest_Joint"/>
+
+        <xacro:position_joint name="R_shoulder_Y_Joint"/>
+        <xacro:position_joint name="R_shoulder_X_Joint"/>
+        <xacro:position_joint name="R_shoulder_Z_Joint"/>
+        <xacro:position_joint name="R_forearm_Y_Joint"/>
+        <xacro:position_joint name="R_forearm_X_Joint"/>
+        <xacro:position_joint name="R_wrist_Y_Joint"/>
+        <xacro:position_joint name="R_wrist_Z_Joint"/>
+
+        <xacro:position_joint name="L_shoulder_Y_Joint"/>
+        <xacro:position_joint name="L_shoulder_X_Joint"/>
+        <xacro:position_joint name="L_shoulder_Z_Joint"/>
+        <xacro:position_joint name="L_forearm_Y_Joint"/>
+        <xacro:position_joint name="L_forearm_X_Joint"/>
+        <xacro:position_joint name="L_wrist_Y_Joint"/>
+        <xacro:position_joint name="L_wrist_Z_Joint"/>
+    </ros2_control>
+
+</robot>

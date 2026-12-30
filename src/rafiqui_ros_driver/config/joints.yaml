@@ -1,0 +1,28 @@
+# The robot joints: their URDF name, and how the driver moves them.
+#
+#   motor: a motor from config.json, or r_elbow / r_forearm / l_elbow / l_forearm
+#          (those two joints are moved together by the motors elbow_1 and elbow_2)
+#   sign:  -1 if the motor turns the other way than the URDF joint
+#   min, max: limits in degrees, from the URDF (rounded to the inside: MoveIt does
+#          not plan from a position outside the URDF limits)
+#
+# The neck and hand motors are not in the URDF. They can be moved too, with their
+# motor name, but they have no limits here: only the range of the servo.
+
+Chest_Joint:        {motor: chest_z,      sign: 1,  min: -90.0, max: 90.0}
+
+R_shoulder_Y_Joint: {motor: r_y_shoulder, sign: 1,  min: -90.0, max: 90.0}
+R_shoulder_X_Joint: {motor: r_x_shoulder, sign: 1,  min: -6.3,  max: 109.4}
+R_shoulder_Z_Joint: {motor: r_z_shoulder, sign: 1,  min: -90.0, max: 90.0}
+R_forearm_Y_Joint:  {motor: r_elbow,      sign: 1,  min: 0.0,   max: 109.4}
+R_forearm_X_Joint:  {motor: r_forearm,    sign: 1,  min: 0.0,   max: 179.9}
+R_wrist_Y_Joint:    {motor: r_palm_v,     sign: 1,  min: -34.9, max: 34.9}
+R_wrist_Z_Joint:    {motor: r_palm_h,     sign: -1, min: -34.9, max: 34.9}
+
+L_shoulder_Y_Joint: {motor: l_y_shoulder, sign: 1,  min: -90.0, max: 90.0}
+L_shoulder_X_Joint: {motor: l_x_shoulder, sign: 1,  min: -6.3,  max: 109.4}
+L_shoulder_Z_Joint: {motor: l_z_shoulder, sign: 1,  min: -90.0, max: 90.0}
+L_forearm_Y_Joint:  {motor: l_elbow,      sign: 1,  min: 0.0,   max: 109.4}
+L_forearm_X_Joint:  {motor: l_forearm,    sign: 1,  min: 0.0,   max: 179.9}
+L_wrist_Y_Joint:    {motor: l_palm_v,     sign: 1,  min: -34.9, max: 34.9}
+L_wrist_Z_Joint:    {motor: l_palm_h,     sign: -1, min: -34.9, max: 34.9}

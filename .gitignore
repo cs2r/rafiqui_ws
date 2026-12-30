@@ -1,0 +1,17 @@
+# made by colcon build
+/build/
+/install/
+/log/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# editor settings
+.idea/
+.vscode/
+
+# the Panda example of robotmania: not our code, and partly without a licence
+/src/moveit2_obb/

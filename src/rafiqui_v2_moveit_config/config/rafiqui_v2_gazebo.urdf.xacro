@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="rafiqui_v2">
+    <xacro:arg name="initial_positions_file" default="initial_positions.yaml" />
+
+    <!-- Import rafiqui_v2 urdf file, fixed to the Gazebo world -->
+    <xacro:include filename="$(find rafiqui_v2)/urdf/rafiqui_v2.urdf" />
+    <xacro:include filename="$(find rafiqui_v2)/urdf/rafiqui_v2.gazebo.xacro" />
+    <xacro:rafiqui_v2_world_anchor/>
+
+    <!-- Import control_xacro -->
+    <xacro:include filename="rafiqui_v2.ros2_control.xacro" />
+
+    <xacro:rafiqui_v2_ros2_control name="GazeboSystem" initial_positions_file="$(arg initial_positions_file)" plugin="gz_ros2_control/GazeboSimSystem"/>
+
+    <gazebo>
+        <plugin filename="gz_ros2_control-system" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+            <parameters>$(find rafiqui_v2_moveit_config)/config/ros2_controllers.yaml</parameters>
+        </plugin>
+    </gazebo>
+
+</robot>

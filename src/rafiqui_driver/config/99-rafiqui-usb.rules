@@ -1,0 +1,15 @@
+# udev rules for the Rafiqui Python driver (rafiqui_driver/robot.py)
+#
+# Install:
+#   sudo cp 99-rafiqui-usb.rules /etc/udev/rules.d/
+#   sudo udevadm control --reload-rules && sudo udevadm trigger
+# then unplug and replug both USB cables.
+
+# ROBOTIS U2D2 (FTDI FT232H) -> Dynamixel bus (/dev/ttyUSB0 in config/config.json).
+# Readable by the dialout group and everyone logged in; the latency timer goes from
+# 16 ms to 1 ms, otherwise every Dynamixel read waits ~16 ms.
+SUBSYSTEM=="tty", ATTRS{idVendor}=="0403", ATTRS{idProduct}=="6014", MODE="0666", GROUP="dialout", RUN+="/bin/sh -c 'echo 1 > /sys/bus/usb-serial/devices/%k/latency_timer'"
+
+# Hiwonder bus-servo board, USB HID 0483:5750 (opened by the xarm library as 'USB').
+KERNEL=="hidraw*", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="5750", MODE="0666"
+SUBSYSTEM=="usb", ATTRS{idVendor}=="0483", ATTRS{idProduct}=="5750", MODE="0666"

@@ -1,0 +1,78 @@
+# The controllers of ros2_control: they follow the paths that MoveIt plans
+
+controller_manager:
+  ros__parameters:
+    update_rate: 100  # Hz
+
+    chest_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    right_arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    left_arm_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+# trajectory: a joint this far (rad) behind the path stops the motion
+# goal:       this close (rad) to the last point is "arrived"
+# goal_time:  seconds a joint may still need after the end of the path
+
+chest_controller:
+  ros__parameters:
+    joints:
+      - Chest_Joint
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+    constraints:
+      goal_time: 1.0
+      Chest_Joint: {trajectory: 0.35, goal: 0.05}
+
+right_arm_controller:
+  ros__parameters:
+    joints:
+      - R_shoulder_Y_Joint
+      - R_shoulder_X_Joint
+      - R_shoulder_Z_Joint
+      - R_forearm_Y_Joint
+      - R_forearm_X_Joint
+      - R_wrist_Y_Joint
+      - R_wrist_Z_Joint
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+    constraints:
+      goal_time: 1.0
+      R_shoulder_Y_Joint: {trajectory: 0.35, goal: 0.05}
+      R_shoulder_X_Joint: {trajectory: 0.35, goal: 0.05}
+      R_shoulder_Z_Joint: {trajectory: 0.35, goal: 0.05}
+      R_forearm_Y_Joint: {trajectory: 0.35, goal: 0.05}
+      R_forearm_X_Joint: {trajectory: 0.35, goal: 0.05}
+      R_wrist_Y_Joint: {trajectory: 0.35, goal: 0.05}
+      R_wrist_Z_Joint: {trajectory: 0.35, goal: 0.05}
+
+left_arm_controller:
+  ros__parameters:
+    joints:
+      - L_shoulder_Y_Joint
+      - L_shoulder_X_Joint
+      - L_shoulder_Z_Joint
+      - L_forearm_Y_Joint
+      - L_forearm_X_Joint
+      - L_wrist_Y_Joint
+      - L_wrist_Z_Joint
+    command_interfaces:
+      - position
+    state_interfaces:
+      - position
+    constraints:
+      goal_time: 1.0
+      L_shoulder_Y_Joint: {trajectory: 0.35, goal: 0.05}
+      L_shoulder_X_Joint: {trajectory: 0.35, goal: 0.05}
+      L_shoulder_Z_Joint: {trajectory: 0.35, goal: 0.05}
+      L_forearm_Y_Joint: {trajectory: 0.35, goal: 0.05}
+      L_forearm_X_Joint: {trajectory: 0.35, goal: 0.05}
+      L_wrist_Y_Joint: {trajectory: 0.35, goal: 0.05}
+      L_wrist_Z_Joint: {trajectory: 0.35, goal: 0.05}

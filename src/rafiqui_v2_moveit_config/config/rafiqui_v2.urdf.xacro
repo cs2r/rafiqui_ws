@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="rafiqui_v2">
+    <xacro:arg name="initial_positions_file" default="initial_positions.yaml" />
+
+    <!-- Import rafiqui_v2 urdf file -->
+    <xacro:include filename="$(find rafiqui_v2)/urdf/rafiqui_v2.urdf" />
+
+    <!-- Import control_xacro -->
+    <xacro:include filename="rafiqui_v2.ros2_control.xacro" />
+
+
+    <xacro:rafiqui_v2_ros2_control name="FakeSystem" initial_positions_file="$(arg initial_positions_file)"/>
+
+</robot>

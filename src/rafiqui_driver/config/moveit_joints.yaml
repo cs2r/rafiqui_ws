@@ -1,0 +1,48 @@
+# How the URDF / MoveIt joints map onto the driver's motors.
+#
+#   urdf_angle_rad = sign * radians(driver_angle_deg) + offset_rad
+#
+# driver_angle_deg is the angle the Python driver already uses
+# (motor.set_position() / get_position(), after offset, orientation and gear_ratio
+# from config.json).
+#
+# Joint kinds:
+#   motor: <name>                  one motor from config.json
+#   elbow_group: <group>, axis:    the two-motor elbow (elbow_1 + elbow_2 work together).
+#                                  axis "elbow" or "forearm", same meaning as
+#                                  <group>.set_position(elbow, forearm)
+#   (nothing)                      no motor: simulated, it just reports what was commanded
+#
+# !! The mapping and signs are a best guess from the names and the slider ranges in
+# !! test/testing.py (elbow 0..120 deg ~ forearm_Y 0..1.91 rad, forearm 0..180 deg ~
+# !! forearm_X 0..3.14 rad). VERIFY each joint before moving the robot from MoveIt:
+# !! start the driver, release the arms, move each joint by hand and check that the
+# !! model in RViz moves the same way. Wrong direction -> sign: -1. Wrong zero -> offset_rad.
+
+joints:
+  Chest_Joint:        {motor: chest_z, sign: 1, offset_rad: 0.0}
+
+  R_shoulder_Y_Joint: {motor: r_y_shoulder, sign: 1, offset_rad: 0.0}
+  R_shoulder_X_Joint: {motor: r_x_shoulder, sign: 1, offset_rad: 0.0}
+  R_shoulder_Z_Joint: {motor: r_z_shoulder, sign: 1, offset_rad: 0.0}
+  R_forearm_Y_Joint:  {elbow_group: r_elbow_forearm, axis: elbow, sign: 1, offset_rad: 0.0}
+  R_forearm_X_Joint:  {elbow_group: r_elbow_forearm, axis: forearm, sign: 1, offset_rad: 0.0}
+  R_wrist_Y_Joint:    {motor: r_palm_v, sign: 1, offset_rad: 0.0}
+  R_wrist_Z_Joint:    {motor: r_palm_h, sign: -1, offset_rad: 0.0}
+
+  L_shoulder_Y_Joint: {motor: l_y_shoulder, sign: 1, offset_rad: 0.0}
+  L_shoulder_X_Joint: {motor: l_x_shoulder, sign: 1, offset_rad: 0.0}
+  L_shoulder_Z_Joint: {motor: l_z_shoulder, sign: 1, offset_rad: 0.0}
+  L_forearm_Y_Joint:  {elbow_group: l_elbow_forearm, axis: elbow, sign: 1, offset_rad: 0.0}
+  L_forearm_X_Joint:  {elbow_group: l_elbow_forearm, axis: forearm, sign: 1, offset_rad: 0.0}
+  L_wrist_Y_Joint:    {motor: l_palm_v, sign: 1, offset_rad: 0.0}
+  L_wrist_Z_Joint:    {motor: l_palm_h, sign: -1, offset_rad: 0.0}
+
+# Must match rafiqui_v2_moveit_config/config/moveit_controllers.yaml.
+# Each one becomes the action server /<name>/follow_joint_trajectory.
+controllers:
+  chest_controller: [Chest_Joint]
+  right_arm_controller: [R_shoulder_Y_Joint, R_shoulder_X_Joint, R_shoulder_Z_Joint,
+                         R_forearm_Y_Joint, R_forearm_X_Joint, R_wrist_Y_Joint, R_wrist_Z_Joint]
+  left_arm_controller: [L_shoulder_Y_Joint, L_shoulder_X_Joint, L_shoulder_Z_Joint,
+                        L_forearm_Y_Joint, L_forearm_X_Joint, L_wrist_Y_Joint, L_wrist_Z_Joint]

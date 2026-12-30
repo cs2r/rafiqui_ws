@@ -1,0 +1,62 @@
+Raspberry Pi: remove ROS Rolling and install ROS 2 Jazzy for rafiqui_driver
+=========================================================================
+
+Run these on the Pi, in order.
+
+1. Check the Ubuntu version (Jazzy needs Ubuntu 24.04 = "noble")
+------------------------------------------------------------------
+lsb_release -cs
+
+If it does not print "noble", flash Ubuntu 24.04 Server (64-bit) on the Pi
+first: apt cannot install Jazzy on another Ubuntu version.
+
+2. Remove ROS Rolling completely
+--------------------------------
+sudo apt remove --purge 'ros-rolling-*'
+sudo apt autoremove --purge
+
+3. Remove the Rolling line from the shell startup
+-------------------------------------------------
+sed -i '/\/opt\/ros\/rolling/d' ~/.bashrc
+
+4. Check it is gone (should print nothing)
+------------------------------------------
+ls /opt/ros; dpkg -l | grep ros-rolling
+
+5. Install Jazzy and what the driver and the status window need
+---------------------------------------------------------------
+(Rolling and Jazzy use the same ROS apt source, so it is already set up.)
+
+sudo apt update && sudo apt upgrade -y
+sudo apt install -y ros-jazzy-ros-base ros-jazzy-dynamixel-sdk ros-jazzy-control-msgs ros-jazzy-robot-state-publisher ros-jazzy-tf2-ros python3-pyqt5 python3-yaml python3-numpy python3-colcon-common-extensions python3-rosdep python3-pip libhidapi-hidraw0
+
+Optional, to also run MoveIt on the Pi (Start MoveIt button):
+sudo apt install -y ros-jazzy-moveit
+
+6. Load Jazzy in every new terminal
+-----------------------------------
+echo "source /opt/ros/jazzy/setup.bash" >> ~/.bashrc && source ~/.bashrc
+
+7. rosdep: install anything still missing for the workspace
+-----------------------------------------------------------
+sudo rosdep init          (skip if it says it is already initialized)
+rosdep update && cd ~/rafiqui_ws && rosdep install --from-paths src --ignore-src -r -y
+
+8. Python packages of the driver (Hiwonder board)
+-------------------------------------------------
+pip install --user --break-system-packages -r ~/rafiqui_ws/src/rafiqui_driver/requirements.txt
+
+9. Rebuild the workspace from scratch
+-------------------------------------
+cd ~/rafiqui_ws && rm -rf build install log && colcon build
+
+10. Run
+-------
+source ~/rafiqui_ws/install/setup.bash && ros2 launch rafiqui_driver robot.launch.py max_velocity:=2.0
+
+Serial port access (once, if not done yet)
+------------------------------------------
+sudo cp ~/rafiqui_ws/src/rafiqui_driver/config/99-rafiqui-usb.rules /etc/udev/rules.d/ && sudo udevadm control --reload-rules && sudo udevadm trigger
+sudo usermod -aG dialout $USER
+
+Then log out and back in, and unplug/replug both USB cables.

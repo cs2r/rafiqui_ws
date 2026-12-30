@@ -1,0 +1,20 @@
+# Default initial positions for rafiqui_v2's ros2_control fake system
+# Forearm joints start slightly above their 0 lower limit so simulation noise
+# (e.g. in Gazebo) can't push the start state out of bounds.
+
+initial_positions:
+  Chest_Joint: 0.0
+  L_forearm_X_Joint: 45.0
+  L_forearm_Y_Joint: 0.05
+  L_shoulder_X_Joint: 0.0
+  L_shoulder_Y_Joint: 0.0
+  L_shoulder_Z_Joint: 0.0
+  L_wrist_Y_Joint: 0.0
+  L_wrist_Z_Joint: 0.0
+  R_forearm_X_Joint: 45.0
+  R_forearm_Y_Joint: 0.05
+  R_shoulder_X_Joint: 0.0
+  R_shoulder_Y_Joint: 0.0
+  R_shoulder_Z_Joint: 0.0
+  R_wrist_Y_Joint: 0.0
+  R_wrist_Z_Joint: 0.0

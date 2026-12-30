@@ -1,0 +1,1098 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- This URDF was automatically created by SolidWorks to URDF Exporter! Originally created by Stephen Brawner (brawner@gmail.com) 
+     Commit Version: 1.5.1-0-g916b5db  Build Version: 1.5.7152.31018
+     For more information, please see http://wiki.ros.org/sw_urdf_exporter -->
+<robot
+  name="rafiqui_v2">
+  <link
+    name="base_link">
+    <inertial>
+      <origin
+        xyz="-0.0114912160857998 3.03528874949377E-05 -0.671158570682036"
+        rpy="0 0 0" />
+      <mass
+        value="9.4800438098154" />
+      <inertia
+        ixx="0.127974540503301"
+        ixy="-0.000530827747487637"
+        ixz="-2.64749071527477E-05"
+        iyy="0.124033695519388"
+        iyz="-6.19499306577539E-05"
+        izz="0.0953300607899732" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rafiqui_v2/meshes/base_link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rafiqui_v2/meshes/base_link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <link
+    name="Chest_Link">
+    <inertial>
+      <origin
+        xyz="-0.182 -0.00010292 -0.0049277"
+        rpy="0 0 0" />
+      <mass
+        value="3.7271" />
+      <inertia
+        ixx="0.033954"
+        ixy="-2.3599E-05"
+        ixz="0.00038867"
+        iyy="0.020275"
+        iyz="8.3534E-05"
+        izz="0.035196" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rafiqui_v2/meshes/Chest_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rafiqui_v2/meshes/Chest_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="Chest_Joint"
+    type="revolute">
+    <origin
+      xyz="-0.017707 -0.00010765 -0.39535"
+      rpy="0.006251 1.5541 0" />
+    <parent
+      link="base_link" />
+    <child
+      link="Chest_Link" />
+    <axis
+      xyz="1 0 0" />
+    <limit
+      lower="-1.571"
+      upper="1.571"
+      effort="50"
+      velocity="1.5" />
+    <safety_controller
+      soft_upper_limit="1.57"
+      soft_lower_limit="-1.57"
+      k_position="50"
+      k_velocity="1.5" />
+  </joint>
+  <link
+    name="R_shoulder_Y_Link">
+    <inertial>
+      <origin
+        xyz="-0.00049292 -0.010892 0.076463"
+        rpy="0 0 0" />
+      <mass
+        value="0.19912" />
+      <inertia
+        ixx="0.00021858"
+        ixy="-2.3882E-06"
+        ixz="-1.3253E-06"
+        iyy="0.00028587"
+        iyz="1.8472E-05"
+        izz="0.00027685" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rafiqui_v2/meshes/R_shoulder_Y_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.50196 0.50196 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rafiqui_v2/meshes/R_shoulder_Y_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="R_shoulder_Y_Joint"
+    type="revolute">
+    <origin
+      xyz="-0.395 -0.080739 0.024817"
+      rpy="0 -1.5645 1.5708" />
+    <parent
+      link="Chest_Link" />
+    <child
+      link="R_shoulder_Y_Link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="-1.571"
+      upper="1.571"
+      effort="50"
+      velocity="1.5" />
+    <safety_controller
+      soft_upper_limit="1.57"
+      soft_lower_limit="-1.57"
+      k_position="50"
+      k_velocity="1.5" />
+  </joint>
+  <link
+    name="R_shoulder_X_Link">
+    <inertial>
+      <origin
+        xyz="1.8873E-05 -0.024143 0.015102"
+        rpy="0 0 0" />
+      <mass
+        value="0.14058" />
+      <inertia
+        ixx="0.00015514"
+        ixy="4.0604E-08"
+        ixz="-6.8787E-08"
+        iyy="0.00018683"
+        iyz="1.4996E-05"
+        izz="0.00016905" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rafiqui_v2/meshes/R_shoulder_X_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.28627 0.66275 0.32941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rafiqui_v2/meshes/R_shoulder_X_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="R_shoulder_X_Joint"
+    type="revolute">
+    <origin
+      xyz="0 -0.026673 0.12215"
+      rpy="0 0 0" />
+    <parent
+      link="R_shoulder_Y_Link" />
+    <child
+      link="R_shoulder_X_Link" />
+    <axis
+      xyz="-1 0 0" />
+    <limit
+      lower="-0.11"
+      upper="1.91"
+      effort="50"
+      velocity="1.5" />
+    <safety_controller
+      soft_upper_limit="1.9"
+      soft_lower_limit="-0.1"
+      k_position="50"
+      k_velocity="1.5" />
+  </joint>
+  <link
+    name="R_shoulder_Z_Link">
+    <inertial>
+      <origin
+        xyz="-3.7478E-07 -0.077036 -0.00044138"
+        rpy="0 0 0" />
+      <mass
+        value="0.57091" />
+      <inertia
+        ixx="0.0018189"
+        ixy="1.1266E-08"
+        ixz="-4.32E-09"
+        iyy="0.00082427"
+        iyz="-0.00024771"
+        izz="0.0018595" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rafiqui_v2/meshes/R_shoulder_Z_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.98824 0.73725 0.51765 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rafiqui_v2/meshes/R_shoulder_Z_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="R_shoulder_Z_Joint"
+    type="revolute">
+    <origin
+      xyz="0 -0.05105 0.018219"
+      rpy="0 1.5708 0" />
+    <parent
+      link="R_shoulder_X_Link" />
+    <child
+      link="R_shoulder_Z_Link" />
+    <axis
+      xyz="0 -1 0" />
+    <limit
+      lower="-1.571"
+      upper="1.571"
+      effort="50"
+      velocity="1.5" />
+    <safety_controller
+      soft_upper_limit="1.57"
+      soft_lower_limit="-1.57"
+      k_position="50"
+      k_velocity="1.5" />
+  </joint>
+  <link
+    name="R_forearm_Y_Link">
+    <inertial>
+      <origin
+        xyz="3.6287E-06 -0.0008554 0.018684"
+        rpy="0 0 0" />
+      <mass
+        value="0.076722" />
+      <inertia
+        ixx="4.2986E-05"
+        ixy="7.0726E-10"
+        ixz="6.6007E-10"
+        iyy="4.4719E-05"
+        iyz="-9.779E-07"
+        izz="7.154E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rafiqui_v2/meshes/R_forearm_Y_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 0.50196 0.50196 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rafiqui_v2/meshes/R_forearm_Y_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="R_forearm_Y_Joint"
+    type="revolute">
+    <origin
+      xyz="0 -0.19495 0.0056445"
+      rpy="1.2217 0 0" />
+    <parent
+      link="R_shoulder_Z_Link" />
+    <child
+      link="R_forearm_Y_Link" />
+    <axis
+      xyz="-1 0 0" />
+    <limit
+      lower="0"
+      upper="1.91"
+      effort="50"
+      velocity="1.5" />
+    <safety_controller
+      soft_upper_limit="1.9"
+      soft_lower_limit="0"
+      k_position="50"
+      k_velocity="1.5" />
+  </joint>
+  <link
+    name="R_forearm_X_Link">
+    <inertial>
+      <origin
+        xyz="4.8708E-06 -0.0040872 -0.040204"
+        rpy="0 0 0" />
+      <mass
+        value="0.15029" />
+      <inertia
+        ixx="0.00055003"
+        ixy="-2.545E-09"
+        ixz="1.8698E-08"
+        iyy="0.00056818"
+        iyz="-5.508E-05"
+        izz="0.00013157" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rafiqui_v2/meshes/R_forearm_X_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rafiqui_v2/meshes/R_forearm_X_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="R_forearm_X_Joint"
+    type="revolute">
+    <origin
+      xyz="0 0 0.070078"
+      rpy="-3.1416 0 3.1416" />
+    <parent
+      link="R_forearm_Y_Link" />
+    <child
+      link="R_forearm_X_Link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="0"
+      upper="3.141"
+      effort="50"
+      velocity="1.5" />
+    <safety_controller
+      soft_upper_limit="3.14"
+      soft_lower_limit="0"
+      k_position="50"
+      k_velocity="1.5" />
+  </joint>
+  <link
+    name="R_wrist_Y_Link">
+    <inertial>
+      <origin
+        xyz="-4.5992E-08 -0.0011746 0.0051887"
+        rpy="0 0 0" />
+      <mass
+        value="0.012369" />
+      <inertia
+        ixx="3.0937E-06"
+        ixy="-5.7432E-12"
+        ixz="2.2748E-12"
+        iyy="1.7387E-06"
+        iyz="1.33E-11"
+        izz="3.36E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rafiqui_v2/meshes/R_wrist_Y_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rafiqui_v2/meshes/R_wrist_Y_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="R_wrist_Y_Joint"
+    type="revolute">
+    <origin
+      xyz="0.0011745 -0.015 -0.16442"
+      rpy="3.1416 0 1.5708" />
+    <parent
+      link="R_forearm_X_Link" />
+    <child
+      link="R_wrist_Y_Link" />
+    <axis
+      xyz="0 1 0" />
+    <limit
+      lower="-0.61"
+      upper="0.61"
+      effort="50"
+      velocity="1.5" />
+    <safety_controller
+      soft_upper_limit="0.6"
+      soft_lower_limit="-0.6"
+      k_position="50"
+      k_velocity="1.5" />
+  </joint>
+  <link
+    name="R_wrist_Z_Link">
+    <inertial>
+      <origin
+        xyz="-1.0099E-07 -0.0015376 0.0122"
+        rpy="0 0 0" />
+      <mass
+        value="0.0082674" />
+      <inertia
+        ixx="1.494E-06"
+        ixy="5.214E-12"
+        ixz="5.9811E-12"
+        iyy="1.3027E-06"
+        iyz="4.6899E-08"
+        izz="1.3704E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rafiqui_v2/meshes/R_wrist_Z_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.28627 0.66275 0.32941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rafiqui_v2/meshes/R_wrist_Z_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="R_wrist_Z_Joint"
+    type="revolute">
+    <origin
+      xyz="0.001 -0.0011745 0.014"
+      rpy="0 0 -1.5708" />
+    <parent
+      link="R_wrist_Y_Link" />
+    <child
+      link="R_wrist_Z_Link" />
+    <axis
+      xyz="0 -1 0" />
+    <limit
+      lower="-0.61"
+      upper="0.61"
+      effort="50"
+      velocity="1.5" />
+    <safety_controller
+      soft_upper_limit="0.6"
+      soft_lower_limit="-0.6"
+      k_position="50"
+      k_velocity="1.5" />
+  </joint>
+  <link
+    name="R_palm_Link">
+    <inertial>
+      <origin
+        xyz="-0.013576 -0.003748 -0.044953"
+        rpy="0 0 0" />
+      <mass
+        value="0.063463" />
+      <inertia
+        ixx="4.7673E-05"
+        ixy="3.2142E-07"
+        ixz="-9.8445E-06"
+        iyy="8.4864E-05"
+        iyz="3.9069E-08"
+        izz="3.894E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rafiqui_v2/meshes/R_palm_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rafiqui_v2/meshes/R_palm_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="R_palm_Joint"
+    type="fixed">
+    <origin
+      xyz="0.03073 0.008 0.10627"
+      rpy="0 0.080158 0" />
+    <parent
+      link="R_wrist_Z_Link" />
+    <child
+      link="R_palm_Link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+  <link
+    name="L_shoulder_Y_Link">
+    <inertial>
+      <origin
+        xyz="0.00048867 -0.010893 0.076463"
+        rpy="0 0 0" />
+      <mass
+        value="0.19913" />
+      <inertia
+        ixx="0.00021859"
+        ixy="2.3712E-06"
+        ixz="1.3117E-06"
+        iyy="0.00028588"
+        iyz="1.8471E-05"
+        izz="0.00027687" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rafiqui_v2/meshes/L_shoulder_Y_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.50196 0.50196 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rafiqui_v2/meshes/L_shoulder_Y_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="L_shoulder_Y_Joint"
+    type="revolute">
+    <origin
+      xyz="-0.395 0.081258 0.023804"
+      rpy="3.1416 1.5645 -1.5708" />
+    <parent
+      link="Chest_Link" />
+    <child
+      link="L_shoulder_Y_Link" />
+    <axis
+      xyz="0 0 -1" />
+    <limit
+      lower="-1.571"
+      upper="1.571"
+      effort="50"
+      velocity="1.5" />
+    <safety_controller
+      soft_upper_limit="1.57"
+      soft_lower_limit="-1.57"
+      k_position="50"
+      k_velocity="1.5" />
+  </joint>
+  <link
+    name="L_shoulder_X_Link">
+    <inertial>
+      <origin
+        xyz="1.9034E-05 -0.024143 0.015103"
+        rpy="0 0 0" />
+      <mass
+        value="0.14058" />
+      <inertia
+        ixx="0.00015514"
+        ixy="4.0798E-08"
+        ixz="-6.9022E-08"
+        iyy="0.00018683"
+        iyz="1.4998E-05"
+        izz="0.00016905" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rafiqui_v2/meshes/L_shoulder_X_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.28627 0.66275 0.32941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rafiqui_v2/meshes/L_shoulder_X_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="L_shoulder_X_Joint"
+    type="revolute">
+    <origin
+      xyz="0 -0.026673 0.12215"
+      rpy="0 0 0" />
+    <parent
+      link="L_shoulder_Y_Link" />
+    <child
+      link="L_shoulder_X_Link" />
+    <axis
+      xyz="-1 0 0" />
+    <limit
+      lower="-0.11"
+      upper="1.91"
+      effort="50"
+      velocity="1.5" />
+    <safety_controller
+      soft_upper_limit="1.9"
+      soft_lower_limit="-0.1"
+      k_position="50"
+      k_velocity="1.5" />
+  </joint>
+  <link
+    name="L_shoulder_Z_Link">
+    <inertial>
+      <origin
+        xyz="-3.4094E-07 -0.077036 -0.00044143"
+        rpy="0 0 0" />
+      <mass
+        value="0.57091" />
+      <inertia
+        ixx="0.0018188"
+        ixy="1.0234E-08"
+        ixz="-4.716E-09"
+        iyy="0.00082427"
+        iyz="-0.00024771"
+        izz="0.0018595" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rafiqui_v2/meshes/L_shoulder_Z_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.98824 0.73725 0.51765 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rafiqui_v2/meshes/L_shoulder_Z_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="L_shoulder_Z_Joint"
+    type="revolute">
+    <origin
+      xyz="0 -0.05105 0.018219"
+      rpy="0 -1.5708 0" />
+    <parent
+      link="L_shoulder_X_Link" />
+    <child
+      link="L_shoulder_Z_Link" />
+    <axis
+      xyz="0 1 0" />
+    <limit
+      lower="-1.571"
+      upper="1.571"
+      effort="50"
+      velocity="1.5" />
+    <safety_controller
+      soft_upper_limit="1.57"
+      soft_lower_limit="-1.57"
+      k_position="50"
+      k_velocity="1.5" />
+  </joint>
+  <link
+    name="L_forearm_Y_Link">
+    <inertial>
+      <origin
+        xyz="-2.139E-07 -0.00058747 0.017972"
+        rpy="0 0 0" />
+      <mass
+        value="0.10862" />
+      <inertia
+        ixx="5.2734E-05"
+        ixy="-6.1372E-10"
+        ixz="-9.4041E-11"
+        iyy="6.277E-05"
+        iyz="-7.8412E-07"
+        izz="9.0173E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rafiqui_v2/meshes/L_forearm_Y_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 0.50196 0.50196 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rafiqui_v2/meshes/L_forearm_Y_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="L_forearm_Y_Joint"
+    type="revolute">
+    <origin
+      xyz="0 -0.19495 0.0056445"
+      rpy="1.2217 0 0" />
+    <parent
+      link="L_shoulder_Z_Link" />
+    <child
+      link="L_forearm_Y_Link" />
+    <axis
+      xyz="-1 0 0" />
+    <limit
+      lower="0"
+      upper="1.91"
+      effort="50"
+      velocity="1.5" />
+    <safety_controller
+      soft_upper_limit="1.9"
+      soft_lower_limit="0"
+      k_position="50"
+      k_velocity="1.5" />
+  </joint>
+  <link
+    name="L_forearm_X_Link">
+    <inertial>
+      <origin
+        xyz="4.8829E-06 -0.0040872 -0.040204"
+        rpy="0 0 0" />
+      <mass
+        value="0.15029" />
+      <inertia
+        ixx="0.00055003"
+        ixy="-2.4464E-09"
+        ixz="1.9203E-08"
+        iyy="0.00056818"
+        iyz="-5.508E-05"
+        izz="0.00013157" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rafiqui_v2/meshes/L_forearm_X_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rafiqui_v2/meshes/L_forearm_X_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="L_forearm_X_Joint"
+    type="revolute">
+    <origin
+      xyz="0 0 0.070078"
+      rpy="3.1416 0 3.1416" />
+    <parent
+      link="L_forearm_Y_Link" />
+    <child
+      link="L_forearm_X_Link" />
+    <axis
+      xyz="0 0 1" />
+    <limit
+      lower="0"
+      upper="3.141"
+      effort="50"
+      velocity="1.5" />
+    <safety_controller
+      soft_upper_limit="3.14"
+      soft_lower_limit="0"
+      k_position="50"
+      k_velocity="1.5" />
+  </joint>
+  <link
+    name="L_wrist_Y_Link">
+    <inertial>
+      <origin
+        xyz="-4.5992E-08 -7.964E-08 0.0051887"
+        rpy="0 0 0" />
+      <mass
+        value="0.012369" />
+      <inertia
+        ixx="3.0937E-06"
+        ixy="-5.7432E-12"
+        ixz="2.2748E-12"
+        iyy="1.7387E-06"
+        iyz="1.33E-11"
+        izz="3.36E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rafiqui_v2/meshes/L_wrist_Y_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rafiqui_v2/meshes/L_wrist_Y_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="L_wrist_Y_Joint"
+    type="revolute">
+    <origin
+      xyz="0 -0.015 -0.16442"
+      rpy="3.1416 0 1.5708" />
+    <parent
+      link="L_forearm_X_Link" />
+    <child
+      link="L_wrist_Y_Link" />
+    <axis
+      xyz="0 1 0" />
+    <limit
+      lower="-0.61"
+      upper="0.61"
+      effort="50"
+      velocity="1.5" />
+    <safety_controller
+      soft_upper_limit="0.6"
+      soft_lower_limit="-0.6"
+      k_position="50"
+      k_velocity="1.5" />
+  </joint>
+  <link
+    name="L_wrist_Z_Link">
+    <inertial>
+      <origin
+        xyz="-1.0099E-07 -0.00053756 0.0122"
+        rpy="0 0 0" />
+      <mass
+        value="0.0082674" />
+      <inertia
+        ixx="1.494E-06"
+        ixy="5.214E-12"
+        ixz="5.9811E-12"
+        iyy="1.3027E-06"
+        iyz="4.6899E-08"
+        izz="1.3704E-06" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rafiqui_v2/meshes/L_wrist_Z_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="0.28627 0.66275 0.32941 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rafiqui_v2/meshes/L_wrist_Z_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="L_wrist_Z_Joint"
+    type="revolute">
+    <origin
+      xyz="0 0 0.014"
+      rpy="0 0 -1.5708" />
+    <parent
+      link="L_wrist_Y_Link" />
+    <child
+      link="L_wrist_Z_Link" />
+    <axis
+      xyz="0 1 0" />
+    <limit
+      lower="-0.61"
+      upper="0.61"
+      effort="50"
+      velocity="1.5" />
+    <safety_controller
+      soft_upper_limit="0.6"
+      soft_lower_limit="-0.6"
+      k_position="50"
+      k_velocity="1.5" />
+  </joint>
+  <link
+    name="L_palm_Link">
+    <inertial>
+      <origin
+        xyz="-0.013578 -0.0022529 -0.044955"
+        rpy="0 0 0" />
+      <mass
+        value="0.063468" />
+      <inertia
+        ixx="4.7675E-05"
+        ixy="-3.2116E-07"
+        ixz="-9.841E-06"
+        iyy="8.4871E-05"
+        iyz="-3.9366E-08"
+        izz="3.8944E-05" />
+    </inertial>
+    <visual>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rafiqui_v2/meshes/L_palm_Link.STL" />
+      </geometry>
+      <material
+        name="">
+        <color
+          rgba="1 1 1 1" />
+      </material>
+    </visual>
+    <collision>
+      <origin
+        xyz="0 0 0"
+        rpy="0 0 0" />
+      <geometry>
+        <mesh
+          filename="package://rafiqui_v2/meshes/L_palm_Link.STL" />
+      </geometry>
+    </collision>
+  </link>
+  <joint
+    name="L_palm_Joint"
+    type="fixed">
+    <origin
+      xyz="-0.0307297737788886 0.00299999999995854 0.106266801418732"
+      rpy="0 0.0801581805267975 -3.14159265358979" />
+    <parent
+      link="L_wrist_Z_Link" />
+    <child
+      link="L_palm_Link" />
+    <axis
+      xyz="0 0 0" />
+  </joint>
+</robot>
