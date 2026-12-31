@@ -3,26 +3,61 @@
 #   motor: a motor from config.json, or r_elbow / r_forearm / l_elbow / l_forearm
 #          (those two joints are moved together by the motors elbow_1 and elbow_2)
 #   sign:  -1 if the motor turns the other way than the URDF joint
-#   min, max: limits in degrees, from the URDF (rounded to the inside: MoveIt does
-#          not plan from a position outside the URDF limits)
+#   min, max: limits in degrees: the soft limits of the URDF, because MoveIt uses these
+#          (rounded to the inside: MoveIt does not plan from a position outside them)
 #
-# The neck and hand motors are not in the URDF. They can be moved too, with their
-# motor name, but they have no limits here: only the range of the servo.
+# The neck and the fingers are at the end. They are not in the URDF.
 
-Chest_Joint:        {motor: chest_z,      sign: 1,  min: -90.0, max: 90.0}
+Chest_Joint:        {motor: chest_z,      sign: 1,  min: -89.9, max: 89.9}
 
-R_shoulder_Y_Joint: {motor: r_y_shoulder, sign: 1,  min: -90.0, max: 90.0}
-R_shoulder_X_Joint: {motor: r_x_shoulder, sign: 1,  min: -6.3,  max: 109.4}
-R_shoulder_Z_Joint: {motor: r_z_shoulder, sign: 1,  min: -90.0, max: 90.0}
-R_forearm_Y_Joint:  {motor: r_elbow,      sign: 1,  min: 0.0,   max: 109.4}
+R_shoulder_Y_Joint: {motor: r_y_shoulder, sign: 1,  min: -89.9, max: 89.9}
+R_shoulder_X_Joint: {motor: r_x_shoulder, sign: 1,  min: -5.7,  max: 108.8}
+R_shoulder_Z_Joint: {motor: r_z_shoulder, sign: 1,  min: -89.9, max: 89.9}
+R_forearm_Y_Joint:  {motor: r_elbow,      sign: 1,  min: 0.0,   max: 108.8}
 R_forearm_X_Joint:  {motor: r_forearm,    sign: 1,  min: 0.0,   max: 179.9}
-R_wrist_Y_Joint:    {motor: r_palm_v,     sign: 1,  min: -34.9, max: 34.9}
-R_wrist_Z_Joint:    {motor: r_palm_h,     sign: -1, min: -34.9, max: 34.9}
+R_wrist_Y_Joint:    {motor: r_palm_v,     sign: 1,  min: -34.3, max: 34.3}
+R_wrist_Z_Joint:    {motor: r_palm_h,     sign: -1, min: -34.3, max: 34.3}
 
-L_shoulder_Y_Joint: {motor: l_y_shoulder, sign: 1,  min: -90.0, max: 90.0}
-L_shoulder_X_Joint: {motor: l_x_shoulder, sign: 1,  min: -6.3,  max: 109.4}
-L_shoulder_Z_Joint: {motor: l_z_shoulder, sign: 1,  min: -90.0, max: 90.0}
-L_forearm_Y_Joint:  {motor: l_elbow,      sign: 1,  min: 0.0,   max: 109.4}
+L_shoulder_Y_Joint: {motor: l_y_shoulder, sign: 1,  min: -89.9, max: 89.9}
+L_shoulder_X_Joint: {motor: l_x_shoulder, sign: 1,  min: -5.7,  max: 108.8}
+L_shoulder_Z_Joint: {motor: l_z_shoulder, sign: 1,  min: -89.9, max: 89.9}
+L_forearm_Y_Joint:  {motor: l_elbow,      sign: 1,  min: 0.0,   max: 108.8}
 L_forearm_X_Joint:  {motor: l_forearm,    sign: 1,  min: 0.0,   max: 179.9}
-L_wrist_Y_Joint:    {motor: l_palm_v,     sign: 1,  min: -34.9, max: 34.9}
-L_wrist_Z_Joint:    {motor: l_palm_h,     sign: -1, min: -34.9, max: 34.9}
+L_wrist_Y_Joint:    {motor: l_palm_v,     sign: 1,  min: -34.3, max: 34.3}
+L_wrist_Z_Joint:    {motor: l_palm_h,     sign: -1, min: -34.3, max: 34.3}
+
+# The neck: the limits of the sliders in the old test program
+neck_x: {motor: neck_x, sign: 1, min: -34.9, max: 40.0}     # the servo ends at -35
+neck_y: {motor: neck_y, sign: 1, min: -40.0, max: 40.0}
+neck_z: {motor: neck_z, sign: 1, min: -72.0, max: 72.0}
+
+# The fingers. The thumb (thump) and open have only a careful first guess: test them on the
+# robot, then change them here. 0 is where the fingers were on 2026-12-31, torque off.
+# The servos of index_1, middle_1, ring_1 and little_1 end at 95.
+r_thump_x:  {motor: r_thump_x,  sign: 1, min: 0.0,   max: 40.0}
+r_thump_y:  {motor: r_thump_y,  sign: 1, min: 0.0,   max: 40.0}
+r_thump_1:  {motor: r_thump_1,  sign: 1, min: 0.0,   max: 40.0}
+r_thump_2:  {motor: r_thump_2,  sign: 1, min: 0.0,   max: 40.0}
+r_index_1:  {motor: r_index_1,  sign: 1, min: 0.0,   max: 95.0}
+r_index_2:  {motor: r_index_2,  sign: 1, min: 0.0,   max: 100.0}
+r_middle_1: {motor: r_middle_1, sign: 1, min: 0.0,   max: 95.0}
+r_middle_2: {motor: r_middle_2, sign: 1, min: 0.0,   max: 100.0}
+r_ring_1:   {motor: r_ring_1,   sign: 1, min: 0.0,   max: 95.0}
+r_ring_2:   {motor: r_ring_2,   sign: 1, min: 0.0,   max: 100.0}
+r_little_1: {motor: r_little_1, sign: 1, min: 0.0,   max: 95.0}
+r_little_2: {motor: r_little_2, sign: 1, min: 0.0,   max: 100.0}
+r_open:     {motor: r_open,     sign: 1, min: -10.0, max: 10.0}
+
+l_thump_x:  {motor: l_thump_x,  sign: 1, min: 0.0,   max: 40.0}
+l_thump_y:  {motor: l_thump_y,  sign: 1, min: 0.0,   max: 40.0}
+l_thump_1:  {motor: l_thump_1,  sign: 1, min: 0.0,   max: 40.0}
+l_thump_2:  {motor: l_thump_2,  sign: 1, min: 0.0,   max: 40.0}
+l_index_1:  {motor: l_index_1,  sign: 1, min: 0.0,   max: 95.0}
+l_index_2:  {motor: l_index_2,  sign: 1, min: 0.0,   max: 100.0}
+l_middle_1: {motor: l_middle_1, sign: 1, min: 0.0,   max: 95.0}
+l_middle_2: {motor: l_middle_2, sign: 1, min: 0.0,   max: 100.0}
+l_ring_1:   {motor: l_ring_1,   sign: 1, min: 0.0,   max: 95.0}
+l_ring_2:   {motor: l_ring_2,   sign: 1, min: 0.0,   max: 100.0}
+l_little_1: {motor: l_little_1, sign: 1, min: 0.0,   max: 95.0}
+l_little_2: {motor: l_little_2, sign: 1, min: 0.0,   max: 100.0}
+l_open:     {motor: l_open,     sign: 1, min: -10.0, max: 10.0}

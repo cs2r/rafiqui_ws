@@ -551,7 +551,7 @@ class Robot:
         model, result, error = self.DXcontroller.packet.ping(self.DXcontroller.port, motor.id)
         return result == COMM_SUCCESS
 
-    def sync_read_dx(self, names=None):
+    def read_many_dx(self, names=None):
         """Read many Dynamixels in one message: {name: joint degrees or None}."""
         if names is None:
             names = [m.name for m in self.motors.values() if isinstance(m, DXMotor)]
@@ -570,7 +570,7 @@ class Robot:
             positions[motor.name] = motor.to_joint(position)
         return positions
 
-    def sync_write_dx(self, goals):
+    def write_many_dx(self, goals):
         """Move many Dynamixels in one message. goals: {name: joint degrees}."""
         if not goals:
             return True
@@ -581,7 +581,7 @@ class Robot:
             position = motor.to_motor(goal)
             writer.addParam(motor.id, list(position.to_bytes(4, 'little', signed=True)))
         if writer.txPacket() != COMM_SUCCESS:
-            print('sync_write_dx failed')
+            print('write_many_dx failed')
             return False
         # Goals first, then torque, like DXMotor.set_position()
         done = True
@@ -591,14 +591,14 @@ class Robot:
                 done = False
         return done
 
-    def hw_read(self, names):
+    def read_many_hw(self, names):
         """Read many Hiwonder servos: {name: joint degrees or None}."""
         motors = [self.motors[name] for name in names]
         found = self.HWcontroller.read([motor.id for motor in motors])
         return {motor.name: motor.to_joint(found[motor.id]) if motor.id in found else None
                 for motor in motors}
 
-    def hw_write(self, goals, duration):
+    def write_many_hw(self, goals, duration):
         """Move many Hiwonder servos. goals: {name: joint degrees}, duration in ms."""
         motors = [self.motors[name] for name in goals]
         self.HWcontroller.move({motor.id: motor.to_motor(goals[motor.name])
@@ -611,10 +611,10 @@ class Robot:
         failed = [m.name for m in motors if isinstance(m, DXMotor) and not m.hold()]
         servos = [m.name for m in motors if isinstance(m, HWMotor)]
         if servos:
-            positions = self.hw_read(servos)
+            positions = self.read_many_hw(servos)
             failed += [name for name in servos if positions[name] is None]
-            self.hw_write({name: position for name, position in positions.items()
-                           if position is not None}, 100)
+            self.write_many_hw({name: position for name, position in positions.items()
+                                if position is not None}, 100)
         return failed
 
     def release(self, motors):

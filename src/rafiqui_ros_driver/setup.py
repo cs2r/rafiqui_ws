@@ -30,6 +30,7 @@ setup(
         'console_scripts': [
             'driver_node = rafiqui_ros_driver.driver_node:main',
             'moveit_node = rafiqui_ros_driver.moveit_node:main',
+            'robot_interface = rafiqui_ros_driver.robot_interface:main',
         ],
     },
 )
