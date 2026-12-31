@@ -90,14 +90,16 @@ You need Ubuntu 24.04 and [ROS 2 Jazzy](https://docs.ros.org/en/jazzy/Installati
    ros2 run rafiqui_ros_driver robot_interface
    ```
 
-The window shows the angle, the state and the torque of all the motors, and also the load,
-temperature and voltage of the chest and arm motors. Its buttons:
+The window has three tabs: **Joints** (angle, range, torque and state), **Motors** (torque, temperature,
+voltage, load and error) and **Log** (the messages of the driver). Its buttons:
 
 | Button | What it does |
 |---|---|
-| Torque on (blue) | The motors hold where they are now |
-| Torque off (orange) | The motors are free: the arms drop |
-| STOP ALL PROGRAMS (red) | Asks first. Then it releases all the motors and closes the driver and the window |
+| Torque ON | A part of the robot, or one joint or motor in the tabs, holds where it is now |
+| Torque OFF | Asks first. Then the part, joint or motor is free: an arm drops |
+| Reboot | Asks first. Restarts one Dynamixel to clear its error. Its torque goes off |
+| Release all | Asks first. Torque off on every motor |
+| Shutdown | Asks first. Releases all the motors and closes the driver and the window |
 
 ### With MoveIt and RViz
 
@@ -109,7 +111,7 @@ ros2 launch rafiqui_ros_driver robot.launch.py
 ```
 
 Do not start `driver_node` at the same time: only one driver can use the motors. The option
-`rviz:=false` starts it without RViz. The red button of the window also closes the launch.
+`rviz:=false` starts it without RViz. The button "Shutdown" of the window also closes the launch.
 
 ## Topics
 
@@ -118,6 +120,7 @@ The driver listens to:
 | Topic | Type | What it does |
 |---|---|---|
 | `/torque_on`, `/torque_off` | `std_msgs/String` | `all`, a joint, a motor or a group, for example `left_arm` or `r_hand` |
+| `/reboot` | `std_msgs/String` | Restarts Dynamixels to clear an error. Their torque goes off |
 | `/stop_all` | `std_msgs/Empty` | Releases all the motors and stops the driver |
 
 The driver publishes:
@@ -138,7 +141,7 @@ ros2 topic pub --once /torque_on std_msgs/msg/String "{data: chest}"
 ```
 motors <--USB--> driver_node -- /joint_states, /motor_status --> robot_interface (the window)
                       ^                                                |
-                      +------- /torque_on, /torque_off, /stop_all -----+
+                      +--- /torque_on, /torque_off, /reboot, /stop_all +
 ```
 
 Only `driver_node` uses the USB devices. `robot.py` has the functions that talk to the motors.
@@ -152,9 +155,9 @@ moving part, which comes next.
 | `no Hiwonder board` | The board of the wrists, hands and neck (`0483:5750`) is not connected. Connect it and start the driver again |
 | `Missing motors` with all the chest and arm motors | Unplug the FTDI adapter (`0403:6014`), wait 5 seconds, plug it in again and start the driver again |
 | `Another Rafiqui driver is already using ...` | A driver or a launch is still running. Stop it first |
-| `No data. Is driver_node running?` in the window | Start the driver |
-| `no answer` for one second | A motor missed one message. This does no harm if it comes back |
-| `overload` for `l_elbow_1` or `r_elbow_1` | The elbow was strongly bent for too long. Stop the driver, turn the forearm back to 45 degrees by hand and switch the motor power off and on |
+| `DRIVER: NO DATA` or `DRIVER: WAITING` in the window | Start the driver |
+| A `FAULT` with `no answer` for one second | A motor missed one message. This does no harm if it comes back |
+| `overload` for `l_elbow_1` or `r_elbow_1` | The elbow was strongly bent for too long. Turn the forearm back to 45 degrees by hand, then press "Reboot" for this motor |
 | A wrong angle of `Chest_Joint` | The chest motor counts a wrong turn. Stop the driver, turn the chest to the front by hand and switch the motor power off and on |
 
 This shows all the motors and their angles. It only reads, so nothing moves. Stop the driver first:

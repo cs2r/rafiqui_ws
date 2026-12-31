@@ -9,6 +9,7 @@ It publishes:
 It listens to:
   /torque_on      std_msgs/String    'all', a group (right_arm), a joint or a motor
   /torque_off     std_msgs/String    the same names
+  /reboot         std_msgs/String    the same names: restart Dynamixels, to clear an error
   /stop_all       std_msgs/Empty     release all the motors and stop the node
 
 The names of the joints are in config/joints.yaml.
@@ -54,6 +55,7 @@ class DriverNode(Node):
         self.status_pub = self.create_publisher(DiagnosticArray, '/motor_status', 10)
         self.create_subscription(String, '/torque_on', self.torque_on_cb, 10)
         self.create_subscription(String, '/torque_off', self.torque_off_cb, 10)
+        self.create_subscription(String, '/reboot', self.reboot_cb, 10)
         self.create_subscription(Empty, '/stop_all', self.stop_all_cb, 10)
         self.create_timer(0.1, self.publish_joints)
         self.create_timer(1.0, self.publish_motors)
@@ -134,6 +136,12 @@ class DriverNode(Node):
         """Switch motors off. An arm drops."""
         motors = self.find_motors(msg.data)
         self.report('Torque off', msg.data, motors, self.robot.release(motors))
+
+    def reboot_cb(self, msg):
+        """Restart Dynamixels to clear their errors. Their torque goes off: an arm drops."""
+        motors = [m for m in self.find_motors(msg.data) if isinstance(m, DXMotor)]
+        failed = [motor.name for motor in motors if not motor.reboot()]
+        self.report('Reboot', msg.data, motors, failed)
 
     def stop_all_cb(self, msg):
         """Release all the motors and end the node. A launch file then stops the rest."""
