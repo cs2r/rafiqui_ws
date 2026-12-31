@@ -3,7 +3,8 @@
 ROS 2 workspace of the Rafiqui robot: a chest, two arms with 7 joints each, two hands and a neck.
 
 **Work in progress:** the driver is being written again, step by step. Now it reads all the motors,
-switches the torque on and off and shows the robot in a window. **It does not move the robot yet.**
+switches the torque on and off, moves the joints to their goals and shows the robot in a window.
+**MoveIt does not move the robot yet.**
 The last version that moves the arms with MoveIt is commit
 [363edcd](https://github.com/cs2r/rafiqui_ws/tree/363edcd). It has its own README.
 
@@ -17,6 +18,10 @@ The last version that moves the arms with MoveIt is commit
 ## Safety
 
 - The arms **drop** when the torque goes off, also when the driver stops. Hold them first.
+- **The joints move at full speed.** Keep people away. For slow moves, set `SPEED = 15.0` in
+  `driver_node.py` and build again.
+- **The fingers and the neck are open from -120 to 120 degrees**, and a blocked joint keeps pushing
+  until its torque goes off. Move them in small steps first.
 - Keep the space around the arms free, and stay near the power switch of the motors.
 - **Before you switch the motor power on:** turn the chest to the front and let both arms hang down,
   with the forearms turned 45 degrees. The chest and elbow motors forget their full turns without
@@ -97,6 +102,7 @@ voltage, load and error) and **Log** (the messages of the driver). Its buttons:
 |---|---|
 | Torque ON | A part of the robot, or one joint or motor in the tabs, holds where it is now |
 | Torque OFF | Asks first. Then the part, joint or motor is free: an arm drops |
+| Send | Moves the joint of the list to the angle of the slider. Its torque must be on |
 | Reboot | Asks first. Restarts one Dynamixel to clear its error. Its torque goes off |
 | Release all | Asks first. Torque off on every motor |
 | Shutdown | Asks first. Releases all the motors and closes the driver and the window |
@@ -104,7 +110,7 @@ voltage, load and error) and **Log** (the messages of the driver). Its buttons:
 ### With MoveIt and RViz
 
 This starts the driver, the controllers, MoveIt and RViz. RViz shows the real robot and MoveIt can
-plan, but **the robot does not move**, because the driver does not take commands yet:
+plan, but **the robot does not move**, because the driver does not take the commands of MoveIt yet:
 
 ```bash
 ros2 launch rafiqui_ros_driver robot.launch.py
@@ -119,6 +125,7 @@ The driver listens to:
 
 | Topic | Type | What it does |
 |---|---|---|
+| `/goal_command` | `sensor_msgs/JointState` | The goals of one or more joints in radians. Their torque must be on |
 | `/torque_on`, `/torque_off` | `std_msgs/String` | `all`, a joint, a motor or a group, for example `left_arm` or `r_hand` |
 | `/reboot` | `std_msgs/String` | Restarts Dynamixels to clear an error. Their torque goes off |
 | `/stop_all` | `std_msgs/Empty` | Releases all the motors and stops the driver |
@@ -141,12 +148,22 @@ ros2 topic pub --once /torque_on std_msgs/msg/String "{data: chest}"
 ```
 motors <--USB--> driver_node -- /joint_states, /motor_status --> robot_interface (the window)
                       ^                                                |
-                      +--- /torque_on, /torque_off, /reboot, /stop_all +
+                      +- /goal_command, /torque_on, /torque_off,       |
+                         /reboot, /stop_all ---------------------------+
 ```
 
 Only `driver_node` uses the USB devices. `robot.py` has the functions that talk to the motors.
-The names, motors and limits of the joints are in `config/joints.yaml`. The limits are for the
-moving part, which comes next.
+The names, motors and limits of the joints are in `config/joints.yaml`.
+
+A move: `goal_cb()` checks each goal and sends the good ones to the motors, once. The motors make the
+whole move themselves. The driver does not watch if a joint arrives: look at its angle in the window.
+
+Two numbers at the top of `driver_node.py` set the speed of a move:
+
+- `SPEED`: degrees per second. 0, as it is now, means full speed.
+- `ACCELERATION`: how fast the speed rises at the beginning and falls near the goal. A smaller number
+  makes the moves softer. It works for the chest, shoulders and elbows. The wrists, the neck and the
+  fingers cannot do it: their servos only take a goal and a time.
 
 ## Problems and solutions
 

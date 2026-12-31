@@ -8,6 +8,7 @@ It listens to:
   /rosout         the messages of the driver
 
 Its buttons send:
+  /goal_command             the goal of one joint
   /torque_on, /torque_off   the name of a part, a joint or a motor, for example right_arm
   /reboot                   the name of one Dynamixel motor
   /stop_all                 stop the driver, and everything that was launched with it
@@ -25,10 +26,10 @@ from ament_index_python.packages import get_package_share_directory
 from diagnostic_msgs.msg import DiagnosticArray, DiagnosticStatus
 from PyQt5.QtCore import Qt, QTimer
 from PyQt5.QtGui import QColor, QFont
-from PyQt5.QtWidgets import (QAbstractItemView, QApplication, QFrame, QGridLayout, QGroupBox,
-                             QHBoxLayout, QHeaderView, QLabel, QMessageBox, QPlainTextEdit,
-                             QProgressBar, QPushButton, QTableWidget, QTableWidgetItem,
-                             QTabWidget, QVBoxLayout, QWidget)
+from PyQt5.QtWidgets import (QAbstractItemView, QApplication, QComboBox, QFrame, QGridLayout,
+                             QGroupBox, QHBoxLayout, QHeaderView, QLabel, QMessageBox,
+                             QPlainTextEdit, QProgressBar, QPushButton, QSlider, QTableWidget,
+                             QTableWidgetItem, QTabWidget, QVBoxLayout, QWidget)
 from rcl_interfaces.msg import Log
 import rclpy
 from rclpy.logging import LoggingSeverity
@@ -97,7 +98,7 @@ class RobotInterface(QWidget):
     def __init__(self):
         super().__init__()
         self.setWindowTitle('Rafiqui robot')
-        self.resize(1150, 760)
+        self.resize(1150, 820)
         with open(os.path.join(CONFIG, 'config.json')) as file:
             self.motors = json.load(file)['motors']     # motor name: id, model ...
         with open(os.path.join(CONFIG, 'joints.yaml')) as file:
@@ -111,11 +112,13 @@ class RobotInterface(QWidget):
 
         self.torque = {}            # motor name: True, False or None (no answer)
         self.faults = {}            # motor name: its problem
+        self.positions = {}         # joint name: its last angle in degrees
         self.last_time = 0.0        # when the last /motor_status came
         self.joint_count = 0        # how many /joint_states came after it
         self.stopping = False       # True: close the window when the driver has stopped
 
         self.node = rclpy.create_node('robot_interface')
+        self.goal_pub = self.node.create_publisher(JointState, '/goal_command', 10)
         self.torque_on_pub = self.node.create_publisher(String, '/torque_on', 10)
         self.torque_off_pub = self.node.create_publisher(String, '/torque_off', 10)
         self.reboot_pub = self.node.create_publisher(String, '/reboot', 10)
@@ -128,6 +131,7 @@ class RobotInterface(QWidget):
             QoSProfile(depth=100, durability=DurabilityPolicy.TRANSIENT_LOCAL))
 
         self.torque_box = self.make_torque_box()
+        self.goal_box = self.make_goal_box()
         self.joints_table = self.make_joints_table()
         self.motors_table = self.make_motors_table()
         self.log = QPlainTextEdit(readOnly=True)
@@ -142,6 +146,7 @@ class RobotInterface(QWidget):
         layout = QVBoxLayout(self)
         layout.addWidget(self.make_header())
         layout.addWidget(self.torque_box)
+        layout.addWidget(self.goal_box)
         layout.addWidget(tabs, 1)
         layout.addWidget(self.last_message)
 
@@ -194,6 +199,32 @@ class RobotInterface(QWidget):
                 grid.setColumnStretch(column + 1, 1)
         return box
 
+    def make_goal_box(self):
+        """Make the row for a goal: the list of the joints, a slider and the button Send."""
+        box = QGroupBox('Goal: choose a joint, set the slider, then press Send')
+        self.joint_list = QComboBox()
+        self.joint_list.addItems(self.joints)
+        self.joint_list.setCurrentIndex(-1)         # no joint is chosen at the start
+        # Without this the list closes at once when the mouse button is released
+        self.joint_list.setStyleSheet('QComboBox { combobox-popup: 0; }')
+        self.joint_list.setMaxVisibleItems(20)
+        self.slider = QSlider(Qt.Horizontal, enabled=False)
+        self.send_button = QPushButton('Send', enabled=False)
+        set_color(self.send_button, GREEN)
+        self.low, self.high, self.goal = QLabel(), QLabel(), QLabel()
+        self.goal.setFont(QFont('Sans', 12, QFont.Bold))
+        self.goal.setAlignment(Qt.AlignCenter)
+        self.goal.setFixedWidth(80)
+
+        line = QHBoxLayout(box)
+        for widget in (self.joint_list, self.low, self.slider, self.high, self.goal,
+                       self.send_button):
+            line.addWidget(widget, 1 if widget is self.slider else 0)
+        self.joint_list.currentTextChanged.connect(self.choose_joint)
+        self.slider.valueChanged.connect(lambda goal: self.goal.setText(f'{goal}°'))
+        self.send_button.clicked.connect(self.send_goal)
+        return box
+
     def make_joints_table(self):
         rows = []
         for name, joint in self.joints.items():
@@ -236,6 +267,22 @@ class RobotInterface(QWidget):
         return button
 
     # ------------------------------------------------------------ the buttons
+
+    def choose_joint(self, name):
+        """Set the slider to the limits of this joint, and to the place where it is now."""
+        low, high = math.ceil(self.joints[name]['min']), math.floor(self.joints[name]['max'])
+        self.low.setText(f'{low}°')
+        self.high.setText(f'{high}°')
+        self.slider.setRange(low, high)             # whole degrees
+        self.slider.setValue(round(self.positions.get(name, 0)))
+        self.goal.setText(f'{self.slider.value()}°')
+        self.slider.setEnabled(True)
+        self.send_button.setEnabled(True)
+
+    def send_goal(self):
+        """Send the angle of the slider to the driver."""
+        self.goal_pub.publish(JointState(name=[self.joint_list.currentText()],
+                                         position=[math.radians(self.slider.value())]))
 
     def ask(self, title, text):
         """Ask before something can drop. The answer of the Enter key is No."""
@@ -286,6 +333,8 @@ class RobotInterface(QWidget):
     def show_joint(self, name, angle):
         """Write the row of one joint. angle is None if it does not answer."""
         joint, row = self.joints[name], list(self.joints).index(name)
+        if angle is not None:
+            self.positions[name] = angle
         low, high = joint['min'], joint['max']
         faults = [motor for motor in joint['motors'] if motor in self.faults]
         if faults:
@@ -399,7 +448,7 @@ class RobotInterface(QWidget):
             for table, column in ((self.joints_table, 8), (self.motors_table, 8)):
                 for row in range(table.rowCount()):
                     write(table, row, column, 'no data', NO_DATA)
-        for widget in (self.torque_box, self.joints_table, self.motors_table,
+        for widget in (self.torque_box, self.goal_box, self.joints_table, self.motors_table,
                        self.release_button):
             widget.setEnabled(running)
 
